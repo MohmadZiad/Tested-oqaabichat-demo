@@ -1,0 +1,18 @@
+<div class="footer-content">
+    <button class="send-button" mat-mini-fab (click)="onClick()">
+        <span class="send-button-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 6L21 12L17 13.5M5 6L11 22L12.5 17.5M5 6L17 13.5M17 13.5L12.5 17.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </span>
+    </button>
+    <textarea
+        #messageInput
+        class="app-input message-input"
+        [(ngModel)]="userInput"
+        placeholder="اكتب رسالتك..."
+        (keydown)="onKeydown($event)"
+        (input)="autoResize($event)"
+        rows="1"
+    ></textarea>
+</div>

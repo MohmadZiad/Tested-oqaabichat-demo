@@ -1,0 +1,43 @@
+@if (step() === 1) {
+    <div class="dialog-header">
+        <h3 mat-dialog-title>Report Content on F2 Chatbot</h3>
+        <button mat-icon-button mat-dialog-close>
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <mat-dialog-content>
+        <div class="report-reason-container" role="radiogroup">
+            <mat-radio-group [(ngModel)]="reportReason">
+                @for (reason of reportReasonList(); track reason) {
+                    <mat-radio-button [value]="reason">{{ reason }}</mat-radio-button>
+                }
+            </mat-radio-group>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button (click)="onCancel()">Cancel</button>
+        <button mat-button (click)="nextStep()" [disabled]="!reportReason()">Next</button>
+    </mat-dialog-actions>
+}
+
+@if (step() === 2) {
+    <div class="dialog-header">
+        <h3 mat-dialog-title>Can you provide more details?</h3>
+        <button mat-icon-button mat-dialog-close>
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <mat-dialog-content>
+        <mat-form-field>
+            <textarea
+                matInput
+                [(ngModel)]="reportDetails"
+                placeholder="Providing more context would be helpful..."
+            ></textarea>
+        </mat-form-field>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button (click)="onCancel()">Cancel</button>
+        <button mat-button (click)="onSubmit()">Submit</button>
+    </mat-dialog-actions>
+}

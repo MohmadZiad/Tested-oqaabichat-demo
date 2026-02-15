@@ -1,0 +1,43 @@
+@if (step() === 1) {
+    <div class="dialog-header">
+        <h3 mat-dialog-title>Rate your experience</h3>
+        <button mat-icon-button mat-dialog-close>
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <mat-dialog-content>
+        <div class="rating-container">
+            <mat-radio-group [(ngModel)]="rating">
+                <mat-radio-button [value]="1">1</mat-radio-button>
+                <mat-radio-button [value]="2">2</mat-radio-button>
+                <mat-radio-button [value]="3">3</mat-radio-button>
+                <mat-radio-button [value]="4">4</mat-radio-button>
+                <mat-radio-button [value]="5">5</mat-radio-button>
+            </mat-radio-group>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button (click)="onCancel()">Cancel</button>
+        <button mat-button (click)="nextStep()" [disabled]="rating() === 0">
+            {{ rating() <= 3 ? 'Next' : 'Submit' }}
+        </button>
+    </mat-dialog-actions>
+}
+
+@if (step() === 2) {
+    <div class="dialog-header">
+        <h3 mat-dialog-title>What went wrong?</h3>
+        <button mat-icon-button mat-dialog-close>
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <mat-dialog-content>
+        <mat-form-field>
+            <textarea matInput [(ngModel)]="feedback" placeholder="Your feedback is important to us"></textarea>
+        </mat-form-field>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button (click)="onCancel()">Cancel</button>
+        <button mat-button (click)="onSubmit()">Submit</button>
+    </mat-dialog-actions>
+}

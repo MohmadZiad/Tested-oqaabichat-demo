@@ -1,0 +1,2 @@
+export const CHAT_SCROLL_DELAY_MS = 100;
+export const CHAT_POLLING_INTERVAL_MS = 3700;

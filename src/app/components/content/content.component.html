@@ -1,0 +1,39 @@
+<div class="content">
+    <div #chatContainer class="scroll">
+        @if (chatMessages().length) {
+            @for (message of chatMessages(); track message.id) {
+                <app-message [message]="message" />
+            }
+        } @else {
+            <div class="greeting-and-start-questions-container">
+                <img class="logo" src="/assets/images/logo.svg" alt="logo"/>
+                <div class="greeting">
+                    <span class="greeting-title">مرحباً، أنا عقابي!</span>
+                    <span class="greeting-text">
+                        مساعد افتراضي يقدّم معلومات وإجابات حول السياسات الحكومية.
+                    </span>
+                </div>
+                <div class="start-questions-container">
+                    <div class="start-questions-title">
+                        <span>يمكنك كتابة سؤالك مباشرة، أو اختيار أحد الاقتراحات المتاحة أدناه للبدء.</span>
+                        <span class="highlight">أنا لست مقيّداً بهذه فقط!</span>
+                    </div>
+                    <div class="start-questions-buttons">
+                        @for (question of startQuestions; track question) {
+                            <button
+                                class="app-button"
+                                (click)="onQuestionClick(question)">
+                                <span class="question-text">{{ question }}</span>
+                                <span class="button-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 6L21 12L17 13.5M5 6L11 22L12.5 17.5M5 6L17 13.5M17 13.5L12.5 17.5" stroke="#967A42" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

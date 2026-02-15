@@ -1,0 +1,96 @@
+/* Beiruti Font - Arabic */
+@font-face {
+    font-display: swap;
+    font-family: 'Beiruti';
+    font-style: normal;
+    font-weight: 400;
+    src: url('https://fonts.gstatic.com/s/beiruti/v5/JTUXjIU69Cmr9FGcSA1t4FZA.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Beiruti';
+    font-style: normal;
+    font-weight: 600;
+    src: url('https://fonts.gstatic.com/s/beiruti/v5/JTUXjIU69Cmr9FGcSA1t4FZA.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Beiruti';
+    font-style: normal;
+    font-weight: 700;
+    src: url('https://fonts.gstatic.com/s/beiruti/v5/JTUXjIU69Cmr9FGcSA1t4FZA.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 100;
+    src: url('/assets/fonts/Poppins-Thin.woff');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 200;
+    src: url('/assets/fonts/Poppins-ExtraLight.woff');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 300;
+    src: url('/assets/fonts/Poppins-Light.woff');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    src: url('/assets/fonts/Poppins-Regular.woff');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    src: url('/assets/fonts/Poppins-Medium.woff');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    src: url('/assets/fonts/Poppins-SemiBold.woff');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    src: url('/assets/fonts/Poppins-Bold.woff');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 800;
+    src: url('/assets/fonts/Poppins-ExtraBold.woff');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 900;
+    src: url('/assets/fonts/Poppins-Black.woff');
+}

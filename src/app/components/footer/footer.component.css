@@ -1,0 +1,82 @@
+:host {
+    background: transparent;
+    border-radius: 0 0 10px 10px;
+    padding: 24px 16px 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-content {
+    box-sizing: border-box;
+    width: var(--suggestion-width);
+    min-height: 51px;
+    padding: 8px 22px;
+    border-radius: 15px;
+    background: var(--input-background);
+    box-shadow: 0px 3px 24px rgba(5, 66, 57, 0.12);
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 13px;
+
+    .send-button {
+        background: linear-gradient(180deg, #054239 0%, #0da891 100%) !important;
+        border-radius: 50% !important;
+        border: none !important;
+        width: 33px !important;
+        height: 33px !important;
+        min-width: 33px !important;
+        min-height: 33px !important;
+        padding: 0 !important;
+        flex-shrink: 0;
+        margin-bottom: 2px;
+
+        .send-button-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    }
+
+    :host ::ng-deep .send-button.mat-mdc-mini-fab {
+        background: linear-gradient(180deg, #054239 0%, #0da891 100%) !important;
+        border-radius: 50% !important;
+        width: 33px !important;
+        height: 33px !important;
+        min-width: 33px !important;
+        min-height: 33px !important;
+    }
+
+    .message-input {
+        flex: 1;
+        min-height: 35px;
+        max-height: 120px;
+        background-color: transparent !important;
+        font-weight: 400 !important;
+        font-size: 18px !important;
+        line-height: 24px !important;
+        font-family: 'Beiruti', 'Poppins', sans-serif !important;
+        color: var(--bot-bubble-text, #967a42) !important;
+        padding: 6px 12px !important;
+        border: none !important;
+        box-sizing: border-box !important;
+        outline: none !important;
+        text-align: right;
+        direction: rtl;
+        font-feature-settings: 'case' on;
+        resize: none;
+        overflow-y: auto;
+    }
+
+    .message-input::placeholder {
+        color: var(--input-placeholder-color);
+    }
+}

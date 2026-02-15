@@ -1,0 +1,3 @@
+interface PollMessagesRequestDTO {
+    sessionId: string;
+}

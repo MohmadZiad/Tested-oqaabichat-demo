@@ -1,0 +1,62 @@
+.chatbot-toggle-icon {
+    z-index: 1000;
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    width: 178px;
+    font: normal 500 16px/24px 'Beiruti', 'Poppins', sans-serif;
+}
+
+@keyframes MoveUpDown {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.animate {
+    animation: MoveUpDown 3s linear infinite;
+}
+
+.toggle-button {
+    border: none;
+    width: 178px;
+    height: 59px;
+    border-radius: 20px 20px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row-reverse;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 3px 4px rgba(5, 66, 57, 0.8);
+    padding: 12px 20px;
+    text-align: right;
+    direction: rtl;
+}
+
+.chatbot-toggle-icon.theme-white .toggle-button {
+    background: #ffffff;
+    color: #054239;
+}
+
+.chatbot-toggle-icon.theme-green .toggle-button {
+    background: linear-gradient(92.08deg, #099782 7.4%, #054239 74.19%);;
+    color: #ffffff;
+   box-shadow: 0px 3px 24px rgba(5, 66, 57, 0.25);
+}
+
+.logo {
+    width: 48px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.help-text {
+    font: normal 500 16px/24px 'Beiruti', 'Poppins', sans-serif;
+    max-width: 92px;
+    text-align: right;
+    white-space: normal;
+}

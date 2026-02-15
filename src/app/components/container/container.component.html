@@ -1,0 +1,28 @@
+@if (!isOpen()) {
+    <app-chat-toggle />
+} @else {
+    <mat-card
+        class="container"
+        [class.theme-green]="isGreenTheme()"
+        [class.theme-white]="!isGreenTheme()"
+        [class.expanded]="isExpanded()"
+        [class.collapsed]="!isExpanded()">
+        <app-header />
+        <app-content />
+        <app-footer />
+    </mat-card>
+
+    @if (chatService.imageModalUrl()) {
+        <div
+            class="image-modal-backdrop"
+            (click)="chatService.closeImageModal()"
+            role="button"
+            tabindex="0"
+            aria-label="إغلاق">
+            <div class="image-modal-box" (click)="$event.stopPropagation()">
+                <button type="button" class="image-modal-close" (click)="chatService.closeImageModal()" aria-label="إغلاق">×</button>
+                <img [src]="chatService.imageModalUrl()" alt="تكبير الصورة" class="image-modal-img" />
+            </div>
+        </div>
+    }
+}

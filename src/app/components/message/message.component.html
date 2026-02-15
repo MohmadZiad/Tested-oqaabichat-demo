@@ -1,0 +1,44 @@
+@if (message().sender === SenderType.User) {
+    <div class="layout right">
+        <div class="text-container highlighted right" [class.ltr-container]="textDirection() === 'ltr'">
+            <span class="text" [attr.dir]="textDirection()">{{ message().text }}</span>
+        </div>
+        <span class="time">
+            {{ message().time.getHours().toString().padStart(2, '0') }}:{{
+                message().time.getMinutes().toString().padStart(2, '0')
+            }}
+        </span>
+    </div>
+}
+
+@if (message().sender === SenderType.Bot) {
+    <div class="layout left">
+        <div class="message-row">
+            <img class="logo" src="/assets/images/logo.svg" alt="logo" />
+            <div class="text-container left" [class.ltr-container]="textDirection() === 'ltr'" (click)="onContentClick($event)">
+                @if (message().status === MessageStatusType.Received) {
+                    <span class="text" [attr.dir]="textDirection()" [innerHTML]="formattedText()"></span>
+                } @else if (message().status === MessageStatusType.Pending) {
+                    @if (message().text) {
+                        <span class="text streaming-text" [attr.dir]="textDirection()" [innerHTML]="streamingText()"></span>
+                        <span class="streaming-cursor" aria-hidden="true"></span>
+                    } @else {
+                        <app-typing-indicator [lang]="chatService.lastInputLang()"></app-typing-indicator>
+                    }
+                } @else if (message().status === MessageStatusType.Error) {
+                    <div class="text">تعذر جلب البيانات</div>
+                    <button type="button" (click)="onRetry()" class="retry-btn">إعادة المحاولة</button>
+                } @else {
+                    <div class="text">تعذر جلب البيانات</div>
+                }
+            </div>
+        </div>
+        @if (message().status === MessageStatusType.Received) {
+            <span class="time">
+                {{ message().time.getHours().toString().padStart(2, '0') }}:{{
+                    message().time.getMinutes().toString().padStart(2, '0')
+                }}
+            </span>
+        }
+    </div>
+}
